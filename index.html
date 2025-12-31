@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CodeMaster</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('dashboard')" class="active">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="#" onclick="showSection('problems')">
+                    <i class="fas fa-tasks"></i> Problems
+                </a>
+                <a href="#" onclick="showSection('study')">
+                    <i class="fas fa-book"></i> Study
+                </a>
+                <a href="#" onclick="showSection('leaderboard')">
+                    <i class="fas fa-trophy"></i> Leaderboard
+                </a>
+                <div class="user-menu" id="userMenu">
+                    <button class="btn-login" onclick="showSection('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="hero">
+                <h1>Welcome to CodeMaster</h1>
+                <p>Master coding skills with interactive problems and study materials</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-code"></i>
+                        <h3 id="totalProblems">150+</h3>
+                        <p>Problems</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="activeUsers">500+</h3>
+                        <p>Active Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>20+</h3>
+                        <p>Study Materials</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="showSection('problems')">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Solve Problems</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('study')">
+                        <i class="fas fa-book-open"></i>
+                        <span>Study Materials</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('leaderboard')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>View Leaderboard</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Your Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list" id="activityList">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems Section -->
+        <section id="problems" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-tasks"></i> Coding Problems</h1>
+                <div class="filter-controls">
+                    <select id="difficultyFilter" onchange="loadProblems()">
+                        <option value="all">All Difficulties</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    <select id="topicFilter" onchange="loadProblems()">
+                        <option value="all">All Topics</option>
+                        <!-- Filled by JavaScript -->
+                    </select>
+                    <input type="text" id="searchProblem" placeholder="Search problems..." onkeyup="loadProblems()">
+                </div>
+            </div>
+
+            <div class="problems-grid" id="problemsGrid">
+                <!-- Problems will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Problem Details Modal -->
+        <div id="problemModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Problem Title</h2>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="problem-info">
+                        <div class="problem-difficulty">
+                            <span class="difficulty-badge easy">Easy</span>
+                            <span class="points-badge">10 points</span>
+                        </div>
+                        <div class="problem-description" id="problemDesc">
+                            <!-- Problem description -->
+                        </div>
+                        <div class="code-editor-section">
+                            <h3>Submit Solution (C++)</h3>
+                            <textarea id="codeEditor" placeholder="Write your C++ code here..."></textarea>
+                            <button onclick="submitSolution()" class="btn-submit">
+                                <i class="fas fa-paper-plane"></i> Submit Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Materials Section -->
+        <section id="study" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-book"></i> Study Materials</h1>
+                <div class="filter-controls">
+                    <select id="studyTopicFilter" onchange="loadStudyMaterials()">
+                        <option value="all">All Topics</option>
+                        <!-- Filled by JavaScript -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Study materials will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Login/Register Section -->
+        <section id="login" class="content-section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showAuthTab('login')">Login</button>
+                    <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+                </div>
+
+                <div id="loginForm" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password">
+                    </div>
+                    <button onclick="loginUser()" class="btn-auth">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+
+                <div id="registerForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose username">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create password">
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm password">
+                    </div>
+                    <button onclick="registerUser()" class="btn-auth">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="content-section">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileUsername">Username</h2>
+                        <p id="profileEmail">email@example.com</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="profilePoints">0</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="profileSolved">0</span>
+                                <span class="stat-label">Solved</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="profileRank">#-</span>
+                                <span class="stat-label">Rank</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-section">
+                        <h3>Badges</h3>
+                        <div class="badges-container" id="badgesContainer">
+                            <!-- Badges will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Solved Problems</h3>
+                        <div class="solved-problems" id="solvedProblems">
+                            <!-- Solved problems will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h3>Recent Submissions</h3>
+                        <div class="submissions-table">
+                            <table id="submissionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Problem</th>
+                                        <th>Status</th>
+                                        <th>Score</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Submissions will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-trophy"></i> Leaderboard</h1>
+            </div>
+            
+            <div class="leaderboard-container">
+                <div class="top-three">
+                    <!-- Top 3 users will be loaded here -->
+                </div>
+                
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Username</th>
+                                <th>Points</th>
+                                <th>Solved</th>
+                                <th>Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <!-- Leaderboard entries will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification System -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
